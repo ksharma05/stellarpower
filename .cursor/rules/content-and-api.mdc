@@ -1,0 +1,32 @@
+---
+description: Site content schema and contact API conventions
+globs: content/**,app/api/**/*
+alwaysApply: false
+---
+
+# Content and API
+
+## `content/site-content.ts`
+
+Centralize all user-facing strings and structured data:
+
+- `chapters[]` — id, title, body, scrollRange (optional metadata)
+- `services[]` — title, description, icon key (Phase 2+)
+- `packages[]` — name, tier, features, panelCount (Phase 3+)
+- `testimonials[]`, `stats[]` (Phase 4+)
+- `brand` — name, tagline, colors (hex), logo path
+
+Components import from this file; no duplicate copy in canvas or scroll components.
+
+## Contact API (`app/api/contact/route.ts`) — Phase 4 only
+
+- Fields: name, email, phone, postcode, serviceInterest, packageTier, message
+- Honeypot field for spam; rate limit by IP
+- Validate on server; return structured JSON errors
+- Send via Resend/SMTP or Formspree — no secrets in client code
+- Log analytics event `form_submit` on success
+
+## SEO (Phase 4)
+
+- `LocalBusiness` + `Service` JSON-LD in layout or page
+- OG image: `public/images/og-image.jpg`

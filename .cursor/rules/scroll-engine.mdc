@@ -1,0 +1,32 @@
+---
+description: Scroll timeline, Lenis, and GSAP ScrollTrigger conventions
+globs: lib/scroll-timeline.ts,lib/useScrollProgress.ts,components/scroll/**/*
+alwaysApply: false
+---
+
+# Scroll Engine
+
+One normalized **`scrollProgress`** (0 → 1) drives 2D art, 3D scene, and DOM overlays. Never duplicate scroll state in component `useState`.
+
+## Rules
+
+- Define all keyframes in `lib/scroll-timeline.ts`: `camera`, `skyColor`, `sunIntensity`, `panelCount`, `batteryVisible`, `chapterArtIndex`, `artParallax`
+- Interpolate in one place (`useScrollProgress` or timeline helpers); consumers read derived values only
+- Use Lenis for smooth scroll; disable when `prefers-reduced-motion: reduce`
+- Pin the hybrid viewport (2D art + R3F canvas) via ScrollTrigger; DOM chapter sections set scroll height
+- Tune scrub for cinematic weight (reference: KFC/Sidewave — avoid snappy, short scrub values)
+
+## Timeline shape
+
+```ts
+export const timeline = {
+  camera: [{ at: 0, position: [8, 4, 12], lookAt: [0, 2, 0] }],
+  panelCount: [{ at: 0, value: 0 }, { at: 0.35, value: 8 }],
+  chapterArtIndex: [{ at: 0, value: 0 }, { at: 0.12, value: 1 }],
+};
+```
+
+## Chapter scroll heights
+
+- Full site: ~600–800vh total
+- Phase 1 only: ~200–250vh (chapters 1–3)

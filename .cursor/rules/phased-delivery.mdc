@@ -1,0 +1,30 @@
+---
+description: Phase scope gates — build one phase at a time, no scope creep
+globs: content/**,app/**,components/**
+alwaysApply: false
+---
+
+# Phased Delivery
+
+Implement and perfect one phase before starting the next. Do not build Phase 4 form during Phase 1.
+
+## Phase gates
+
+| Phase | Build | Do not build yet |
+|-------|-------|------------------|
+| **0** | Scaffold, brand lock, empty pinned canvas | Chapter art, 3D scene |
+| **1** | Ch 1–3, procedural scene, timeline, preloader, fallbacks | Services, packages, form, analytics |
+| **2** | Ch 4, ServiceProps, service SVGs, `services.webp` | Packages, form |
+| **3** | Ch 5, panel presets 8/16/24, PackageComparison | Contact API, proof section |
+| **4** | Ch 6–7, form, `app/api/contact/route.ts`, SEO, OG image | AVIF pipeline |
+| **5** | Image optimization, 2D-only mobile, analytics, QA | GLB upgrade |
+| **6** (optional) | `house.glb`, HDRI layer, `houseMode: 'model'` | — |
+
+## Content file
+
+`content/site-content.ts` holds chapters, services, packages, testimonials. Add sections as their phase starts — stub with placeholders in Phase 0/1 only for active chapters.
+
+## Acceptance reminders
+
+- Phase 1: Lighthouse ≥ 80 desktop, scroll feels cinematic, payload ≤ 1.5 MB
+- Full site: scroll depth target 60%+, form conversion 2–4%

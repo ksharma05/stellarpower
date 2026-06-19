@@ -1,0 +1,39 @@
+---
+description: Agent-generatable assets — images, icons, art direction
+globs: public/images/**,public/icons/**,scripts/optimize-images.mjs
+alwaysApply: false
+---
+
+# Generatable Assets
+
+All visual assets must be producible in Agent scope unless Phase 6 GLB upgrade is approved.
+
+## Chapter images (`public/images/chapters/`)
+
+| File | Mood |
+|------|------|
+| `hero.webp` | Dawn, modern home, cinematic |
+| `problem.webp` | Overcast, muted |
+| `solution.webp` | Bright sun, optimistic |
+| `services.webp` | Technical, clean (Phase 2) |
+| `packages.webp` | Premium product (Phase 3) |
+| `proof.webp` | Community/neighborhood (Phase 4) |
+| `contact.webp` | Golden hour, welcoming (Phase 4) |
+
+Also: `public/images/fallback-hero.webp`, `public/images/og-image.jpg` (1200×630).
+
+## Art direction
+
+Stylized editorial — clean geometry, strong shadows, brand accent on UI overlays only. Derive prompts from client hex colors; keep consistent grade across all chapter images.
+
+## Budgets
+
+- Phase 1 image payload: ≤ 1.5 MB total
+- Prefer WebP; add AVIF in Phase 5 via `scripts/optimize-images.mjs`
+- Icons: inline SVG in `public/icons/` (install, maintenance, battery, monitoring, trust badges)
+
+## Do not add (Phases 1–5)
+
+- `.glb` / `.gltf` models
+- `.hdr` / HDRI environment maps
+- Blender or `@gltf-transform` pipeline dependencies

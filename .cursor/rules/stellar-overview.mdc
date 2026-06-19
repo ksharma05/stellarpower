@@ -1,0 +1,38 @@
+---
+description: Stellar solar scroll site — project identity, stack, and architecture
+alwaysApply: true
+---
+
+# Stellar Solar — Project Overview
+
+Scroll-driven storytelling site for a solar energy services company. Reference feel: [kfc.it/loyalty](https://kfc.it/loyalty) (Sidewave — pinned scroll, Lenis weight, GSAP chapters, bold typography).
+
+## Asset strategy (Hybrid Premium Scroll)
+
+- **Procedural R3F geometry** — no `.glb` / HDRI in the critical path
+- **Agent-generated chapter WebP** in `public/images/chapters/`
+- **Shader sky + scroll-driven lights** — not HDRIs
+- **SVG icons** in `public/icons/`
+- Phase 6 optional: swap to GLB via `houseMode: 'procedural' | 'model'`
+
+## Stack
+
+Next.js 15 (App Router) · React Three Fiber + drei · GSAP ScrollTrigger · Lenis · Tailwind + daisyUI
+
+## Seven chapters (scroll %)
+
+| Ch | Range | Focus |
+|----|-------|-------|
+| 1 Hero | 0–12% | Dawn, tagline |
+| 2 Problem | 12–25% | Dim mood, pain points |
+| 3 Solution | 25–40% | Panels on roof |
+| 4 Services | 40–58% | Props + cards |
+| 5 Packages | 58–72% | 8/16/24 panels |
+| 6 Proof | 72–85% | Stats, testimonials |
+| 7 Contact | 85–100% | Quote form |
+
+## Single source of truth
+
+- Scroll keyframes → `lib/scroll-timeline.ts`
+- Copy / services / packages → `content/site-content.ts`
+- Do not hardcode chapter copy or timeline values in components.

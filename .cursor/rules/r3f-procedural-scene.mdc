@@ -1,0 +1,34 @@
+---
+description: React Three Fiber procedural scene — no GLB critical path
+globs: components/canvas/**/*
+alwaysApply: false
+---
+
+# R3F Procedural Scene
+
+Build 3D in code under `components/canvas/`. Do not add `public/models/` or HDRI files unless Phase 6 upgrade is explicitly requested.
+
+## Component map
+
+| File | Responsibility |
+|------|----------------|
+| `Scene.tsx` | R3F root, ground plane |
+| `SkyAtmosphere.tsx` | Shader sky, fog, sun, cloud planes |
+| `ProceduralHouse.tsx` | Stylized house volumes; roof mesh separate for panel anchors |
+| `SolarPanelGrid.tsx` | Instanced `boxGeometry` panels driven by `panelCount` |
+| `ScrollCamera.tsx` | Camera from timeline keyframes |
+| `ChapterBackground.tsx` | 2D art plane behind 3D |
+| `ServiceProps.tsx` | Geometric inverter/battery/meter (Phase 2+) |
+
+## Conventions
+
+- Use `@react-three/drei` instancing for panels; panel layouts live in `lib/panel-grid-presets.ts`
+- Match shader sky colors to chapter WebP tones for visual coherence
+- Keep geometry lightweight — target 60fps on mid-range laptops without LOD
+- Expose `houseMode: 'procedural' | 'model'` on house component for future GLB swap only
+- Avoid loading external 3D assets in Phase 1–5
+
+## Panel counts by phase
+
+- Phase 1: 0 → 8 panels (Solution chapter)
+- Phase 3: 8 / 16 / 24 by package tier; `batteryVisible` at Premium (~0.65 progress)

@@ -1,0 +1,31 @@
+---
+description: UI overlays, daisyUI components, chapter DOM structure
+globs: components/ui/**,components/scroll/**,components/fallback/**,app/**/*.tsx
+alwaysApply: false
+---
+
+# UI and Chapter Overlays
+
+Premium feel comes from typography + motion as much as 3D. Match KFC/Sidewave: large display type, short body copy, chapter progress (e.g. "01 / 07").
+
+## Structure
+
+- `components/scroll/ScrollRoot.tsx` — Lenis + ScrollTrigger wrapper
+- `components/scroll/Chapter.tsx` — reusable pinned section shell
+- `components/ui/ChapterOverlay.tsx` — headline + body per chapter
+- `components/ui/Preloader.tsx` — preload chapter images + R3F init
+- `components/fallback/StaticHero.tsx` — reduced-motion / 2D-only mode
+
+## Conventions
+
+- Use Tailwind + daisyUI for cards, form, nav — no custom CSS frameworks
+- Copy from `content/site-content.ts`; never inline marketing strings in JSX
+- Fixed nav: logo + "Get a quote" anchor to contact section (Phase 4)
+- Phase 1 scope: Preloader, nav, chapters 1–3 overlays only
+- Phase 4: `ContactForm.tsx` with honeypot, client + server validation
+
+## Accessibility
+
+- Honor `prefers-reduced-motion`: static hero, no Lenis, no pinned scroll
+- Low WebGL / small screens: 2D-only mode using chapter WebP stack
+- Form: ARIA labels, focus management on submit success/error
